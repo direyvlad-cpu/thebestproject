@@ -13,23 +13,22 @@ public class ParallelCounter <T> {
     public ParallelCounter() {
     }
 
-    //МОЖЕТ СДЕЛАТЬ ЛОГИРОВАНИЕ В INFO???
     private static final Logger LOGGER = Logger.getLogger(ParallelCounter.class.getSimpleName());
 
     //Многопоточный подсчет кол-ва вхождений N элемента (поля) в список
     public <V> long countByField(CustomArrayList<T> elements,
                                  Function<T,V> getField, V value) {
         if (elements == null) {
-            LOGGER.log(Level.WARNING, "Передан null вместо списка для подсчёта вхождений");
+            LOGGER.log(Level.FINE, "Передан null вместо списка для подсчёта вхождений");
             throw new IllegalArgumentException("Список не должен быть null");
         }
         if (getField == null) {
-            LOGGER.log(Level.WARNING, "Передан null вместо извлекателя поля");
+            LOGGER.log(Level.FINE, "Передан null вместо извлекателя поля");
             throw new IllegalArgumentException("Извлекатель поля не должен быть null");
         }
 
         if (elements.isEmpty()) {
-            LOGGER.log(Level.INFO, "Список пуст, количество вхождений: 0");
+            LOGGER.log(Level.FINE, "Список пуст, количество вхождений: 0");
             return 0L;
         }
 
@@ -42,8 +41,7 @@ public class ParallelCounter <T> {
             List<Future<Long>> futures = submitTasks(executor, elements, getField, value, countThreads);
             long totalCount = aggregateResults(futures);
 
-            // Этот лог делаем уровня INFO, чтобы выводился на консоль
-            LOGGER.log(Level.INFO, "Найдено вхождений по значению {0}: {1}",
+            LOGGER.log(Level.FINE, "Найдено вхождений по значению {0}: {1}",
                     new Object[]{value, totalCount});
 
             return totalCount;
@@ -51,7 +49,6 @@ public class ParallelCounter <T> {
             executor.shutdown(); // Обязательное закрытие пула потоков
         }
     }
-
 
     //Расчет оптимального количества потоков (не больше, чем ядер процессора или элементов в списке)
     private static int calculateThreadCount(int size) {
@@ -119,7 +116,7 @@ public class ParallelCounter <T> {
             }
         } catch (InterruptedException | ExecutionException e) {
             Thread.currentThread().interrupt();
-            LOGGER.log(Level.WARNING, "Ошибка при многопоточных вычислениях или поток был прерван", e);
+            LOGGER.log(Level.FINE, "Ошибка при многопоточных вычислениях или поток был прерван", e);
             throw new IllegalStateException("Ошибка при многопоточных вычислениях или поток был прерван", e);
         }
         return totalCount;

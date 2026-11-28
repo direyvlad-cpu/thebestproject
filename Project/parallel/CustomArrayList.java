@@ -21,7 +21,7 @@ public class CustomArrayList<T> extends AbstractList <T> {
 
     public CustomArrayList(int initialCapacity) {
         if (initialCapacity <= 0) {
-            LOGGER.log(Level.WARNING,
+            LOGGER.log(Level.FINE,
                     "Передана отрицательная или нулевая начальная ёмкость: {0}", initialCapacity);
             throw new IllegalArgumentException(
                     "Начальный размер коллекции должен быть больше нуля: " + initialCapacity);
@@ -36,7 +36,7 @@ public class CustomArrayList<T> extends AbstractList <T> {
     @Override
     public boolean add(T element) {
         if (element == null) {
-            LOGGER.log(Level.WARNING, "Попытка добавить null-элемент в коллекцию");
+            LOGGER.log(Level.FINE, "Попытка добавить null-элемент в коллекцию");
         }
         // Автоматическое динамическое расширение массива при заполнении
         if(size == elements.length) {
@@ -88,7 +88,7 @@ public class CustomArrayList<T> extends AbstractList <T> {
 
     private void checkIndex(int index) {
         if (index < 0 || index >= size) {
-            LOGGER.log(Level.WARNING, "Некорректный индекс: {0}", index);
+            LOGGER.log(Level.FINE, "Некорректный индекс: {0}", index);
             throw new IndexOutOfBoundsException("Индекс " + index + ", Размер: " + size);
         }
     }
@@ -105,9 +105,9 @@ public class CustomArrayList<T> extends AbstractList <T> {
     // CustomArrayList<T> - итоговый результат сборки
     // return Collector.of(...) — создаёт кастомный Collector из переданных функций
     public static <T> Collector<T, ?, CustomArrayList<T>> toCustomList() {
-        return Collector.of(() -> new CustomArrayList<T>(), //заменить через ссылку на конструктор
+        return Collector.of(CustomArrayList::new, //ссылку на конструктор
                 //supplier(поставщик): лямбда, кот создаёт новый пустой CustomArrayList<T> для каждого потока/контейнера при сборе элементов.
-                (container, element) -> container.add(element), //заменить ссылкой добавление элементов в список
+                CustomArrayList::add, //ссылка добавления элементов в список
                 (left, right) -> { //лямбда, которая склеивает два списка left и right
                     for (int i = 0; i < right.size; i++) {
                         left.add(right.get(i));
