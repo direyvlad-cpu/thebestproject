@@ -205,7 +205,12 @@ public class Main {
                         String rawInput = SCANNER.nextLine().trim();
                         V value = valueParser.apply(rawInput);
                         long count = counter.countByField(items, getField, value);
-                        System.out.println("Найдено вхождений: " + count);
+
+                        if (count == 0) {
+                            System.out.println("Значение " + value + " не найдено (проверьте корректность ввода)");
+                        } else {
+                            System.out.println("Найдено вхождений: " + count);
+                        }
                     } catch (ValidationException | IllegalStateException e) {
                         System.out.println("Ошибка: " + e.getMessage());
                     }
