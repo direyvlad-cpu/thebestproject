@@ -1,8 +1,9 @@
 package Project.main.sorting;
 
+import Project.main.CustomArrayList;
+
 import java.util.Comparator;
-import java.util.List;
 
 public interface SortStrategy<T> {
-    void sort(List<T> list, Comparator<? super T> comparator);
+    void sort(CustomArrayList<T> list, Comparator<? super T> comparator);
 }

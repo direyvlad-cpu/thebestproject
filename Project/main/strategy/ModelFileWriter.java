@@ -1,12 +1,13 @@
 package Project.main.strategy;
 
+import Project.main.CustomArrayList;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 
 /**
  * Доп-2: записывает сущности в текстовый файл.
@@ -27,7 +28,7 @@ public class ModelFileWriter<T> {
      * Ничего не выбрасывает наружу: ошибки записи выводятся в консоль,
      * чтобы не падать в основном цикле меню.
      */
-    public void append(List<T> items) {
+    public void append(CustomArrayList<T> items) {
         if (items == null || items.isEmpty()) {
             System.out.println("Нечего записывать: список пуст.");
             return;

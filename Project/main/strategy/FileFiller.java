@@ -1,5 +1,6 @@
 package Project.main.strategy;
 
+import Project.main.CustomArrayList;
 import Project.main.validation.DataValidator;
 import Project.main.validation.ValidationException;
 
@@ -8,8 +9,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Function;
 
 /** Читает заданное количество проверенных записей из UTF-8-файла. */
@@ -29,7 +28,7 @@ public class FileFiller<T> implements DataFiller<T> {
     }
 
     @Override
-    public List<T> fill(int size) {
+    public CustomArrayList<T> fill(int size) {
         DataValidator.validatePositiveInt(size, "Размер коллекции");
         if (!Files.exists(path)) {
             throw new ValidationException("Файл не найден: " + path.toAbsolutePath());
@@ -38,7 +37,7 @@ public class FileFiller<T> implements DataFiller<T> {
             throw new ValidationException("Файл недоступен для чтения: " + path.toAbsolutePath());
         }
 
-        List<T> result = new ArrayList<>(size);
+        CustomArrayList<T> result = new CustomArrayList<>(size);
         int lineNumber = 0;
         try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             String line;

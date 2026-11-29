@@ -10,11 +10,13 @@ import Project.main.validation.ValidationException;
  * Преобразует одну строку файла в объект предметной области. Формат полей разделён символом ';'.
  */
 public final class ModelParser {
+    private static final int COUNT = 3;
+
     private ModelParser() {
     }
 
     public static Student parseStudent(String line) {
-        String[] fields = split(line, 3, "Студент: группа;средний балл;номер зачётки");
+        String[] fields = split(line, COUNT, "Студент: группа;средний балл;номер зачётки");
         return Student.builder()
                 .groupNumber(DataValidator.parsePositiveInt(fields[0], "Номер группы"))
                 .averageGrade(DataValidator.parseAverageGrade(fields[1]))
@@ -23,7 +25,7 @@ public final class ModelParser {
     }
 
     public static Bus parseBus(String line) {
-        String[] fields = split(line, 3, "Автобус: номер;модель;пробег");
+        String[] fields = split(line, COUNT, "Автобус: номер;модель;пробег");
         return Bus.builder()
                 .number(DataValidator.validateBusNumber(fields[0]))
                 .model(DataValidator.validateBusModel(fields[1]))

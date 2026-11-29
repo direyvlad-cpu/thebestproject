@@ -1,11 +1,9 @@
 package Project.main.comparator;
 
+import Project.main.CustomArrayList;
 import Project.main.model.Bus;
-import Project.main.model.Student;
-import Project.main.model.User;
 
 import java.util.Comparator;
-import java.util.List;
 
 public final class BusComparators {
 
@@ -39,12 +37,12 @@ public final class BusComparators {
         }
     }
 
-    public static List<NamedComparator<Bus>> all() {
-        return List.of(
-                new NamedComparator<>("номер", new BusComparators.ByNumber()),
-                new NamedComparator<>("модель", new BusComparators.ByModel()),
-                new NamedComparator<>("пробег", new BusComparators.ByMileage()),
-                new NamedComparator<>("по всем полям", new BusComparators.ByAllFields())
+    public static CustomArrayList<NamedComparator<Bus>> all() {
+        return CustomArrayList.of(
+                new NamedComparator<>("номер", new ByNumber()),
+                new NamedComparator<>("модель", new ByModel()),
+                new NamedComparator<>("пробег", new ByMileage()),
+                new NamedComparator<>("по всем полям", new ByAllFields())
         );
     }
 

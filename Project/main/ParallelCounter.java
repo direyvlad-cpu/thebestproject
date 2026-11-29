@@ -1,7 +1,6 @@
 package Project.main;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.*;
 import java.util.function.Function;
@@ -38,7 +37,7 @@ public class ParallelCounter <T> {
         ExecutorService executor = Executors.newFixedThreadPool(countThreads);
 
         try {
-            List<Future<Long>> futures = submitTasks(executor, elements, getField, value, countThreads);
+            CustomArrayList<Future<Long>> futures = submitTasks(executor, elements, getField, value, countThreads);
             long totalCount = aggregateResults(futures);
 
             LOGGER.log(Level.FINE, "Найдено вхождений по значению {0}: {1}",
@@ -57,11 +56,11 @@ public class ParallelCounter <T> {
     }
 
     //Метод распределения задач
-    private static <T,V> List<Future<Long>> submitTasks (ExecutorService executor,
+    private static <T,V> CustomArrayList<Future<Long>> submitTasks (ExecutorService executor,
                                                        CustomArrayList<T> elements, Function<T,V> getField,
                                                        V value, int countThreads) {
         //список для хранения ссылок на будущие результаты выполнения потоков
-        List<Future<Long>> futures = new ArrayList<>();
+        CustomArrayList<Future<Long>> futures = new CustomArrayList<>();
         int chunkSize = calculateChunkSize(elements.size(), countThreads);
 
         //цикл создает ровно столько задач, сколько у нас запланировано потоков.
@@ -105,7 +104,7 @@ public class ParallelCounter <T> {
         return localCount;
     }
 
-    private static long aggregateResults(List<Future<Long>> futures) {
+    private static long aggregateResults(CustomArrayList<Future<Long>> futures) {
         long totalCount = 0;
         try {
             //проходим по всем сохраненным задачам Future.

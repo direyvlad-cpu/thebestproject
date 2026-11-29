@@ -1,7 +1,8 @@
 package Project.main.strategy;
 
-import java.util.ArrayList;
-import java.util.List;
+import Project.main.CustomArrayList;
+import Project.main.validation.DataValidator;
+
 import java.util.function.Supplier;
 
 /**
@@ -24,20 +25,15 @@ public class ConsoleDataFiller<T> implements DataFiller<T> {
     }
 
     @Override
-    public List<T> fill(int size) {
-        List<T> list = new ArrayList<>();
+    public CustomArrayList<T> fill(int size) {
+        DataValidator.validatePositiveInt(size, "Размер коллекции");
+        CustomArrayList<T> list = new CustomArrayList<>(size);
         System.out.println("\n--- Запуск ручного ввода объектов ---");
-        
+
         for (int i = 0; i < size; i++) {
             System.out.println("Ввод данных для объекта " + (i + 1) + " из " + size + ":");
-            
-            // Вызываем инструкцию ввода. Программа перейдет в Main, 
-            // считает данные, проверит их и вернет сюда готовый объект Y.
-            T object = consoleSupplier.get();
-            
-            list.add(object);
+            list.add(consoleSupplier.get());
         }
-        
         return list;
     }
 }

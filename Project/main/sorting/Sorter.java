@@ -1,9 +1,7 @@
 package Project.main.sorting;
 
-import java.util.ArrayList;
+import Project.main.CustomArrayList;
 import java.util.Comparator;
-import java.util.List;
-import java.util.function.Predicate;
 
 public class Sorter<T> {
     private SortStrategy<T> strategy;
@@ -12,7 +10,7 @@ public class Sorter<T> {
         this.strategy = strategy;
     }
 
-    public void sort(List<T> list, Comparator<? super T> comparator) {
+    public void sort(CustomArrayList<T> list, Comparator<? super T> comparator) {
         if (strategy == null) {
             throw new IllegalStateException("Стратегия сортировки не выбрана!");
         }

@@ -1,18 +1,18 @@
 package Project.main.sorting;
 
-import java.util.ArrayList;
+import Project.main.CustomArrayList;
+
 import java.util.Comparator;
-import java.util.List;
 import java.util.function.BiConsumer;
 
 public class OddEvenSorterHelper {
 
-    public static <T> void sort(List<T> list, OddEvenComparator<T> comparator,
-                                BiConsumer<List<T>, Comparator<T>> standardSortAlgorithm) {
+    public static <T> void sort(CustomArrayList<T> list, OddEvenComparator<T> comparator,
+                                BiConsumer<CustomArrayList<T>, Comparator<T>> standardSortAlgorithm) {
 
 
-            List<T> evenElements = new ArrayList<>();
-            List<Integer> evenIndices = new ArrayList<>();
+        CustomArrayList<T> evenElements = new CustomArrayList<>();
+        CustomArrayList<Integer> evenIndices = new CustomArrayList<>();
 
             // 1. Проходим по списку и находим чётные элементы
             for (int i = 0; i < list.size(); i++) {

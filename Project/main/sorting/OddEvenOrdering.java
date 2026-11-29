@@ -28,12 +28,4 @@ public class OddEvenOrdering<T> implements OddEvenComparator<T> {
     public int compare(T o1, T o2) {
         return baseComparator.compare(o1, o2);
     }
-
-    // Фабричный метод для обратной совместимости с Main.java (специально для Студентов)
-    public static OddEvenComparator<Student> byAverageGrade() {
-        return new OddEvenOrdering<>(
-                student -> (long) student.getAverageGrade(),
-                Comparator.comparingDouble(Student::getAverageGrade)
-        );
-    }
 }

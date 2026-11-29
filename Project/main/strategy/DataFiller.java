@@ -1,7 +1,8 @@
 package Project.main.strategy;
 
-import java.util.List;
+import Project.main.CustomArrayList;
+
 
 public interface DataFiller<T> {
-    List<T> fill (int size);
+    CustomArrayList<T> fill (int size);
 }

@@ -1,5 +1,6 @@
 package Project.main.strategy;
 
+import Project.main.CustomArrayList;
 import Project.main.model.Bus;
 import Project.main.model.Student;
 import Project.main.model.User;
@@ -22,11 +23,11 @@ public class RandomFiller<T> implements DataFiller<T> {
     }
 
     @Override
-    public List<T> fill(int size) {
+    public CustomArrayList<T> fill(int size) {
         DataValidator.validatePositiveInt(size, "Размер коллекции");
         return IntStream.range(0, size)
-                .mapToObj(i -> generator.get())
-                .toList();
+                .mapToObj(_ -> generator.get())
+                .collect(CustomArrayList.toCustomList());
     }
 
     // ---------- Фабричные генераторы для каждой модели ----------

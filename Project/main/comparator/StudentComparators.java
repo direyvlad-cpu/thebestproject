@@ -1,9 +1,9 @@
 package Project.main.comparator;
 
+import Project.main.CustomArrayList;
 import Project.main.model.Student;
 
 import java.util.Comparator;
-import java.util.List;
 
 public final class StudentComparators {
 
@@ -37,8 +37,8 @@ public final class StudentComparators {
         }
     }
 
-    public static List<NamedComparator<Student>> all() {
-        return List.of(
+    public static CustomArrayList<NamedComparator<Student>> all() {
+        return CustomArrayList.of(
                 new NamedComparator<>("группа", new ByGroup()),
                 new NamedComparator<>("средний балл", new ByAverageGrade()),
                 new NamedComparator<>("зачётка", new ByRecordBook()),

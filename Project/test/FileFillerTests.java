@@ -1,5 +1,6 @@
 package Project.test;
 
+import Project.main.CustomArrayList;
 import Project.main.strategy.ModelParser;
 import Project.main.strategy.FileFiller;
 import Project.main.model.Student;
@@ -9,7 +10,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
 
 public class FileFillerTests {
     public static void main(String[] args) throws IOException {
@@ -26,7 +26,7 @@ public class FileFillerTests {
             Files.writeString(shortFile, "101;4.5;123456\n", StandardCharsets.UTF_8);
 
             TestSupport.test("Чтение нужного числа записей из файла", () -> {
-                List<Student> students = new FileFiller<>(validFile, ModelParser::parseStudent).fill(2);
+                CustomArrayList<Student> students = new FileFiller<>(validFile, ModelParser::parseStudent).fill(2);
                 TestSupport.assertEquals(2, students.size(), "Количество студентов");
                 TestSupport.assertEquals(102, students.get(1).getGroupNumber(), "Данные второй записи");
             });

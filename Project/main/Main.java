@@ -15,10 +15,8 @@ import Project.main.validation.*;
 
 import java.nio.file.Path;
 import java.util.Comparator;
-import java.util.List;
 import java.util.Scanner;
 import java.util.function.Function;
-import java.util.Random;
 
 /**
  * Главный класс приложения управления сущностями (Студенты, Автобусы, Пользователи).
@@ -27,6 +25,7 @@ import java.util.Random;
 public class Main {
 
     private static final Scanner SCANNER = new Scanner(System.in);
+
 
     public static void main(String[] args) {
 
@@ -58,7 +57,7 @@ public class Main {
             DataFiller<T> randomFiller,
             DataFiller<T> manualFiller,
             DataFiller<T> fileFiller,
-            List<NamedComparator<T>> comparators,
+            CustomArrayList<NamedComparator<T>> comparators,
             OddEvenComparator<T> oddEvenOrdering,
             String countPrompt,
             Function<T, V> getField,
@@ -66,6 +65,7 @@ public class Main {
 
         CustomArrayList<T> items = new CustomArrayList<>();
         Sorter<T> sorter = new Sorter<>();
+        sorter.setStrategy(new MergeSortStrategy<>());
         ModelFileWriter<T> writer = new ModelFileWriter<>(Path.of("output.txt"));
         ParallelCounter<T> counter = new ParallelCounter<>();
 
@@ -82,7 +82,6 @@ public class Main {
             switch (SCANNER.nextLine().trim()) {
                 case "1" -> items = fillFromMenu(randomFiller, manualFiller, fileFiller);
                 case "2" -> {
-                    sorter.setStrategy(chooseStrategy());
                     sorter.sort(items, chooseComparator(comparators));
                     items.forEach(System.out::println);
                 }
@@ -90,8 +89,6 @@ public class Main {
                     if (oddEvenOrdering == null) {
                         System.out.println("Сортировка чёт/нечёт для этого типа не поддерживается.");
                     } else {
-                        System.out.println("Выберите алгоритм для сортировки чёт/нечёт:");
-                        sorter.setStrategy(chooseStrategy());
                         OddEvenSorterHelper.sort(items, oddEvenOrdering, sorter::sort);
                         items.forEach(System.out::println);
                     }
@@ -172,13 +169,11 @@ public class Main {
                 case "2" -> manualFiller;
                 default -> fileFiller;
             };
-            
-            List<T> rawList = filler.fill(size);
+
+            CustomArrayList<T> rawList = filler.fill(size);
             CustomArrayList<T> customList = new CustomArrayList<>();
             if (rawList != null) {
-                for (T item : rawList) {
-                    customList.add(item);
-                }
+                customList.addAll(rawList);
             }
             return customList;
         } catch (ValidationException e) {
@@ -203,16 +198,7 @@ public class Main {
         System.out.println();
     }
 
-    private static <T> SortStrategy<T> chooseStrategy() {
-        System.out.println("1 - пузырьковая, 2 - вставками, 3 - слиянием");
-        return switch (SCANNER.nextLine().trim()) {
-            case "1" -> new BubbleSortStrategy<>();
-            case "2" -> new InsertionSortStrategy<>();
-            default -> new MergeSortStrategy<>();
-        };
-    }
-
-    private static <T> Comparator<T> chooseComparator(List<NamedComparator<T>> options) {
+    private static <T> Comparator<T> chooseComparator(CustomArrayList<NamedComparator<T>> options) {
         for (int i = 0; i < options.size(); i++) {
             System.out.println((i + 1) + " - " + options.get(i).name());
         }

@@ -56,7 +56,6 @@ public class CustomArrayList<T> extends AbstractList <T> {
         T oldValue = (T) elements[index];
         elements[index] = element;
         LOGGER.log(Level.FINE, "Обновлён элемент по индексу {0}", index);
-        //Возвращать oldValue требует сам контракт интерфейса java.util.List!
         return oldValue;
     }
 
@@ -73,7 +72,6 @@ public class CustomArrayList<T> extends AbstractList <T> {
         }
         elements[--size] = null;
         LOGGER.log(Level.FINE,"Удалён элемент по индексу {0}", index);
-        //Возвращать oldValue требует сам контракт интерфейса java.util.List
         return oldValue;
     }
 
@@ -115,5 +113,12 @@ public class CustomArrayList<T> extends AbstractList <T> {
                     LOGGER.log(Level.FINE, "Объединены два списка, размер {0}", left.size);
                     return left;
                 });
+    }
+
+    @SafeVarargs
+    public static <T> CustomArrayList<T> of(T... elements) {
+        CustomArrayList<T> list = new CustomArrayList<>(Math.max(elements.length, DEFAULT_CAPACITY));
+        Collections.addAll(list, elements);
+        return list;
     }
 }

@@ -1,10 +1,9 @@
 package Project.main.comparator;
 
-import Project.main.model.Bus;
+import Project.main.CustomArrayList;
 import Project.main.model.User;
 
 import java.util.Comparator;
-import java.util.List;
 
 public final class UserComparators {
 
@@ -38,8 +37,8 @@ public final class UserComparators {
         }
     }
 
-    public static List<NamedComparator<User>> all() {
-        return List.of(
+    public static CustomArrayList<NamedComparator<User>> all() {
+        return CustomArrayList.of(
                 new NamedComparator<>("имя", new UserComparators.ByName()),
                 new NamedComparator<>("почта", new UserComparators.ByEmail()),
                 new NamedComparator<>("пароль", new UserComparators.ByPassword()),
