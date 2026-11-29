@@ -5,7 +5,7 @@ import Project.main.model.Bus;
 import Project.main.model.Student;
 import Project.main.model.User;
 import Project.main.validation.DataValidator;
-import Project.main.validation.ValidationException;
+import Project.main.exeption.ValidationException;
 
 import java.util.*;
 import java.util.function.Supplier;

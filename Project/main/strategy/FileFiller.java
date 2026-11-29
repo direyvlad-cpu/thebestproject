@@ -2,7 +2,7 @@ package Project.main.strategy;
 
 import Project.main.CustomArrayList;
 import Project.main.validation.DataValidator;
-import Project.main.validation.ValidationException;
+import Project.main.exeption.ValidationException;
 
 import java.io.BufferedReader;
 import java.io.IOException;

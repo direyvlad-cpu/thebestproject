@@ -1,5 +1,7 @@
 package Project.main.validation;
 
+import Project.main.exeption.ValidationException;
+
 import java.util.regex.Pattern;
 
 /** Общие правила проверки данных проекта. */

@@ -1,4 +1,4 @@
-package Project.main.validation;
+package Project.main.exeption;
 
 /** Ошибка проверки пользовательских или загружаемых данных. */
 public class ValidationException extends IllegalArgumentException {

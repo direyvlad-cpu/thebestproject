@@ -4,7 +4,7 @@ import Project.main.model.Bus;
 import Project.main.model.Student;
 import Project.main.model.User;
 import Project.main.validation.DataValidator;
-import Project.main.validation.ValidationException;
+import Project.main.exeption.ValidationException;
 
 /**
  * Преобразует одну строку файла в объект предметной области. Формат полей разделён символом ';'.

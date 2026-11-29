@@ -4,6 +4,7 @@ import Project.main.comparator.BusComparators;
 import Project.main.comparator.NamedComparator;
 import Project.main.comparator.StudentComparators;
 import Project.main.comparator.UserComparators;
+import Project.main.exeption.ValidationException;
 import Project.main.model.Bus;
 import Project.main.model.Student;
 import Project.main.model.User;
@@ -12,9 +13,9 @@ import Project.main.strategy.*;
 import Project.main.validation.*;
 
 
-
 import java.nio.file.Path;
 import java.util.Comparator;
+import java.util.Optional;
 import java.util.Scanner;
 import java.util.function.Function;
 
@@ -25,6 +26,7 @@ import java.util.function.Function;
 public class Main {
 
     private static final Scanner SCANNER = new Scanner(System.in);
+    private static final int PREVIEW_LIMIT = 10;
 
 
     public static void main(String[] args) {
@@ -59,6 +61,7 @@ public class Main {
             DataFiller<T> fileFiller,
             CustomArrayList<NamedComparator<T>> comparators,
             OddEvenComparator<T> oddEvenOrdering,
+            Path outputPath,
             String countPrompt,
             Function<T, V> getField,
             Function<String, V> valueParser) {
@@ -70,7 +73,7 @@ public class Main {
         ParallelCounter<T> counter = new ParallelCounter<>();
 
         while (true) {
-            printItems(items, 10); // выводим рабочий массив перед меню, максимум 10 элементов
+            printItems(items, PREVIEW_LIMIT); // выводим рабочий массив перед меню, максимум 10 элементов
             System.out.println("""
                     1 - заполнить массив
                     2 - отсортировать
@@ -79,42 +82,57 @@ public class Main {
                     5 - подсчитать вхождения элемента (доп-4)
                     0 - выход в выбор класса""");
             System.out.print("Ваш выбор: ");
-            switch (SCANNER.nextLine().trim()) {
-                case "1" -> items = fillFromMenu(randomFiller, manualFiller, fileFiller);
-                case "2" -> {
-                    sorter.sort(items, chooseComparator(comparators));
-                    items.forEach(System.out::println);
-                }
-                case "3" -> {
-                    if (oddEvenOrdering == null) {
-                        System.out.println("Сортировка чёт/нечёт для этого типа не поддерживается.");
-                    } else {
-                        OddEvenSorterHelper.sort(items, oddEvenOrdering, sorter::sort);
-                        items.forEach(System.out::println);
-                    }
-                }
-                case "4" -> writer.append(items);
-                case "5" -> {
-                    System.out.print(countPrompt);
-                    try {
-                        String rawInput = SCANNER.nextLine().trim();
-                        V value = valueParser.apply(rawInput);
-                        long count = counter.countByField(items, getField, value);
 
-                        if (count == 0) {
-                            System.out.println("Значение " + value + " не найдено (проверьте корректность ввода)");
-                        } else {
-                            System.out.println("Найдено вхождений: " + count);
+            String command = SCANNER.nextLine().trim();
+            try {
+                switch (command) {
+                    case "1" -> {
+                        Optional<CustomArrayList<T>> filled =
+                                fillFromMenu(randomFiller, manualFiller, fileFiller);
+                        if (filled.isPresent()) {
+                            items = filled.get();
                         }
-                    } catch (ValidationException | IllegalStateException e) {
-                        System.out.println("Ошибка: " + e.getMessage());
                     }
+                    case "2" -> {
+                        sorter.sort(items, chooseComparator(comparators));
+                        printSorted(items);
+                    }
+                    case "3" -> {
+                        if (oddEvenOrdering == null) {
+                            System.out.println("Сортировка чёт/нечёт для этого типа не поддерживается.");
+                        } else {
+                            OddEvenSorterHelper.sort(items, oddEvenOrdering, sorter::sort);
+                            printSorted(items);
+                        }
+                    }
+                    case "4" -> writer.append(items);
+                    case "5" -> {
+                        System.out.print(countPrompt);
+                        try {
+                            String rawInput = SCANNER.nextLine().trim();
+                            V value = valueParser.apply(rawInput);
+                            long count = counter.countByField(items, getField, value);
+
+                            if (count == 0) {
+                                System.out.println("Значение " + value + " не найдено (проверьте корректность ввода)");
+                            } else {
+                                System.out.println("Найдено вхождений: " + count);
+                            }
+                        } catch (ValidationException | IllegalStateException e) {
+                            System.out.println("Ошибка: " + e.getMessage());
+                        }
+                    }
+                    case "0" -> {
+                        return;
+                    }
+                    default -> System.out.println("Нет такой команды, попробуйте снова.");
                 }
-                case "0" -> {
-                    return;
-                }
-                default -> System.out.println("Нет такой команды, попробуйте снова.");
+            } catch (ValidationException | IllegalStateException e) {
+                System.out.println("Ошибка: " + e.getMessage());
+            } catch (RuntimeException e) {
+                System.out.println("Непредвиденная ошибка: " + e.getMessage());
             }
+
         }
     }
 
@@ -125,6 +143,7 @@ public class Main {
                 new FileFiller<>(Path.of("students.txt"), ModelParser::parseStudent),
                 StudentComparators.all(),
                 new OddEvenOrdering<>(Student::getGroupNumber, new StudentComparators.ByGroup()),
+                Path.of("students-output.txt"),
                 "Введите номер группы для подсчёта кол-ва студентов: ",
                 Student::getGroupNumber,
                 value -> DataValidator.parsePositiveInt(value, "Номер группы")
@@ -138,6 +157,7 @@ public class Main {
                 new FileFiller<>(Path.of("buses.txt"), ModelParser::parseBus),
                 BusComparators.all(),
                 new OddEvenOrdering<>(b -> (long) b.getMileage(), new BusComparators.ByMileage()),
+                Path.of("buses-output.txt"),
                 "Введите модель автобуса для подсчёта кол-ва: ",
                 Bus::getModel,
                 DataValidator::validateBusModel
@@ -151,13 +171,14 @@ public class Main {
                 new FileFiller<>(Path.of("users.txt"), ModelParser::parseUser),
                 UserComparators.all(),
                 null,
+                Path.of("users-output.txt"),
                 "Введите почту для подсчёта кол-ва пользователей: ",
                 User::getEmail,
                 DataValidator::validateEmail
         );
     }
 
-    private static <T> CustomArrayList<T> fillFromMenu(DataFiller<T> randomFiller,
+    private static <T> Optional<CustomArrayList<T>> fillFromMenu(DataFiller<T> randomFiller,
                                                        DataFiller<T> manualFiller,
                                                        DataFiller<T> fileFiller) {
         try {
@@ -167,18 +188,19 @@ public class Main {
             DataFiller<T> filler = switch (SCANNER.nextLine().trim()) {
                 case "1" -> randomFiller;
                 case "2" -> manualFiller;
-                default -> fileFiller;
+                case "3" -> fileFiller;
+                default -> null;
             };
 
-            CustomArrayList<T> rawList = filler.fill(size);
-            CustomArrayList<T> customList = new CustomArrayList<>();
-            if (rawList != null) {
-                customList.addAll(rawList);
+            if (filler == null) {
+                System.out.println("Неизвестная стратегия — заполнение отменено.");
+                return Optional.empty();
             }
-            return customList;
+
+            return Optional.of(filler.fill(size));
         } catch (ValidationException e) {
             System.out.println("Ошибка: " + e.getMessage());
-            return new CustomArrayList<>();
+            return Optional.empty(); // Возвращаем пустой Optional при ошибке валидации
         }
     }
 
@@ -202,17 +224,21 @@ public class Main {
         for (int i = 0; i < options.size(); i++) {
             System.out.println((i + 1) + " - " + options.get(i).name());
         }
-        System.out.print("Поле: ");
-        int index;
-        try {
-            index = Integer.parseInt(SCANNER.nextLine().trim()) - 1;
-        } catch (NumberFormatException e) {
-            index = options.size() - 1;
+        while (true) {
+            System.out.print("Поле: ");
+            String raw = SCANNER.nextLine().trim();
+            try {
+                int index = Integer.parseInt(raw) - 1;
+                if (index >= 0 && index < options.size()) {
+                    return options.get(index).comparator();
+                }
+            } catch (NumberFormatException ignored) {
+            }
+            System.out.println("Некорректный выбор, попробуйте снова.");
         }
-        if (index < 0 || index >= options.size()) {
-            index = options.size() - 1;
-        }
-        return options.get(index).comparator();
     }
 
+    private static <T> void printSorted(CustomArrayList<T> items) {
+        items.forEach(System.out::println);
+    }
 }
