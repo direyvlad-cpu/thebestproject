@@ -1,9 +1,9 @@
 package Project.test;
 
-import Project.validation.EntityParser;
-import Project.validation.FileFiller;
-import Project.model.Student;
-import Project.validation.ValidationException;
+import Project.main.strategy.ModelParser;
+import Project.main.strategy.FileFiller;
+import Project.main.model.Student;
+import Project.main.validation.ValidationException;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -26,13 +26,13 @@ public class FileFillerTests {
             Files.writeString(shortFile, "101;4.5;123456\n", StandardCharsets.UTF_8);
 
             TestSupport.test("Чтение нужного числа записей из файла", () -> {
-                List<Student> students = new FileFiller<>(validFile, EntityParser::parseStudent).fill(2);
+                List<Student> students = new FileFiller<>(validFile, ModelParser::parseStudent).fill(2);
                 TestSupport.assertEquals(2, students.size(), "Количество студентов");
                 TestSupport.assertEquals(102, students.get(1).getGroupNumber(), "Данные второй записи");
             });
             TestSupport.test("Повреждённая строка файла вызывает понятную ошибку", () -> {
                 try {
-                    new FileFiller<>(invalidFile, EntityParser::parseStudent).fill(2);
+                    new FileFiller<>(invalidFile, ModelParser::parseStudent).fill(2);
                     throw new AssertionError("Ожидалась ошибка разбора файла");
                 } catch (ValidationException e) {
                     TestSupport.assertTrue(e.getMessage().contains("строка 2"), "В сообщении должен быть номер строки");
@@ -40,16 +40,16 @@ public class FileFillerTests {
             });
             TestSupport.test("Недостаточное число записей отклоняется", () ->
                     TestSupport.assertThrows(ValidationException.class,
-                            () -> new FileFiller<>(shortFile, EntityParser::parseStudent).fill(2),
+                            () -> new FileFiller<>(shortFile, ModelParser::parseStudent).fill(2),
                             "Не хватает записей"));
             TestSupport.test("Отсутствующий файл отклоняется", () ->
                     TestSupport.assertThrows(ValidationException.class,
                             () -> new FileFiller<>(validFile.resolveSibling("not-existing-file.txt"),
-                                    EntityParser::parseStudent).fill(1),
+                                    ModelParser::parseStudent).fill(1),
                             "Файл не найден"));
             TestSupport.test("Формат с лишним полем отклоняется", () ->
                     TestSupport.assertThrows(ValidationException.class,
-                            () -> EntityParser.parseStudent("101;4.5;123456;лишнее"),
+                            () -> ModelParser.parseStudent("101;4.5;123456;лишнее"),
                             "Лишнее поле"));
 
             TestSupport.printSummary();

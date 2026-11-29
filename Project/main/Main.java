@@ -1,10 +1,15 @@
 package Project.main;
 
-import Project.model.*;
-import Project.sorting.*;
-import Project.parallel.*;
-import Project.test.*;
-import Project.validation.*;
+import Project.main.comparator.BusComparators;
+import Project.main.comparator.NamedComparator;
+import Project.main.comparator.StudentComparators;
+import Project.main.comparator.UserComparators;
+import Project.main.model.Bus;
+import Project.main.model.Student;
+import Project.main.model.User;
+import Project.main.sorting.*;
+import Project.main.strategy.*;
+import Project.main.validation.*;
 
 
 
@@ -14,7 +19,6 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.function.Function;
 import java.util.Random;
-import java.util.ArrayList;
 
 /**
  * Главный класс приложения управления сущностями (Студенты, Автобусы, Пользователи).
@@ -23,7 +27,6 @@ import java.util.ArrayList;
 public class Main {
 
     private static final Scanner SCANNER = new Scanner(System.in);
-    private static final Random RANDOM = new Random();
 
     public static void main(String[] args) {
 
@@ -37,114 +40,9 @@ public class Main {
             System.out.print("Ваш выбор: ");
 
             switch (SCANNER.nextLine().trim()) {
-                case "1" -> runEntityMenu(
-                        new RandomFiller<>(() -> Student.builder()
-                                .groupNumber(RANDOM.nextInt(900) + 100)
-                                .averageGrade(2.0 + RANDOM.nextDouble() * 3.0)
-                                .gradeBookNumber(100000L + RANDOM.nextInt(900000))
-                                .build()),
-                        new CoutFiller<>(() -> {
-                            System.out.print("  Введите номер группы (целое число): ");
-                            int group = readInt();
-                            System.out.print("  Введите средний балл (дробь): ");
-                            double grade = readDouble();
-                            System.out.print("  Введите зачетку (целое число): ");
-                            long id = readLong();
-                            return Student.builder().groupNumber(group).averageGrade(grade).gradeBookNumber(id).build();
-                        }),
-                        new FileCreates<>(Path.of("students.txt"), (line) -> {
-                            String[] parts = line.split(",");
-                            return Student.builder()
-                                    .groupNumber(Integer.parseInt(parts[0].trim()))
-                                    .averageGrade(Double.parseDouble(parts[1].trim()))
-                                    .gradeBookNumber(Long.parseLong(parts[2].trim()))
-                                    .build();
-                        }),
-                        List.of(
-                                new NamedComparator<>("группа", (s1, s2) -> Integer.compare(s1.getGroupNumber(), s2.getGroupNumber())),
-                                new NamedComparator<>("средний балл", (s1, s2) -> Double.compare(s1.getAverageGrade(), s2.getAverageGrade())),
-                                new NamedComparator<>("зачётка", (s1, s2) -> Long.compare(s1.getGradeBookNumber(), s2.getGradeBookNumber()))
-                        ),
-                        (s1, s2) -> {
-                            long g1 = s1.getGroupNumber();
-                            long g2 = s2.getGroupNumber();
-                            if (g1 % 2 == 0 && g2 % 2 == 0) return Integer.compare(s1.getGroupNumber(), s2.getGroupNumber());
-                            return 0;
-                        },
-                        "Введите номер группы для подсчёта кол-ва студентов: ",
-                        Student::getGroupNumber,
-                        Integer::parseInt
-                );
-                case "2" -> runEntityMenu(
-                        new RandomFiller<>(() -> Bus.builder()
-                                .number(String.valueOf(RANDOM.nextInt(900) + 100))
-                                .model("Volvo_" + RANDOM.nextInt(10))
-                                .mileage(RANDOM.nextInt(500000))
-                                .build()),
-                        new CoutFiller<>(() -> {
-                            System.out.print("  Введите номер автобуса: ");
-                            int num = readInt();
-                            System.out.print("  Введите модель: ");
-                            String model = SCANNER.nextLine().trim();
-                            System.out.print("  Введите пробег: ");
-                            int mileage = readInt();
-                            return Bus.builder().number(String.valueOf(num)).model(model).mileage(mileage).build();
-                        }),
-                        new FileCreates<>(Path.of("buses.txt"), (line) -> {
-                            String[] parts = line.split(",");
-                            return Bus.builder()
-                                    .number(String.valueOf((parts[0].trim())))
-                                    .model(parts[1].trim())
-                                    .mileage(Integer.parseInt(parts[2].trim()))
-                                    .build();
-                        }),
-                         List.of(
-                                // Сравниваем номера как строки через .compareTo()
-                                new NamedComparator<>("номер", (b1, b2) -> b1.getNumber().compareTo(b2.getNumber())),
-                                // Сравниваем модели как строки
-                                new NamedComparator<>("модель", (b1, b2) -> b1.getModel().compareTo(b2.getModel())),
-                                // Сравниваем пробег как строки через .compareTo()
-                                new NamedComparator<>("пробег", (b1, b2) -> Double.compare(b1.getMileage(), b2.getMileage()))
-
-                            ),
-
-                        null,
-                        "Введите модель автобуса для подсчёта кол-ва: ",
-                        Bus::getModel,
-                        String::trim
-                );
-                case "3" -> runEntityMenu(
-                        new RandomFiller<>(() -> User.builder()
-                                .name("User_" + RANDOM.nextInt(1000))
-                                .password("pass" + RANDOM.nextInt(9999))
-                                .email("user" + RANDOM.nextInt(100) + "@mail.ru")
-                                .build()),
-                        new CoutFiller<>(() -> {
-                            System.out.print("  Введите имя пользователя: ");
-                            String name = SCANNER.nextLine().trim();
-                            System.out.print("  Введите пароль: ");
-                            String pass = SCANNER.nextLine().trim();
-                            System.out.print("  Введите почту: ");
-                            String email = SCANNER.nextLine().trim();
-                            return User.builder().name(name).password(pass).email(email).build();
-                        }),
-                        new FileCreates<>(Path.of("users.txt"), (line) -> {
-                            String[] parts = line.split(",");
-                            return User.builder()
-                                    .name(parts[0].trim())
-                                    .password(parts[1].trim())
-                                    .email(parts[2].trim())
-                                    .build();
-                        }),
-                        List.of(
-                                new NamedComparator<>("имя", (u1, u2) -> u1.getName().compareTo(u2.getName())),
-                                new NamedComparator<>("почта", (u1, u2) -> u1.getEmail().compareTo(u2.getEmail()))
-                        ),
-                        null,
-                        "Введите почту для подсчёта кол-ва пользователей: ",
-                        User::getEmail,
-                        String::trim
-                );
+                case "1" -> runStudentMenu();
+                case "2" -> runBusMenu();
+                case "3" -> runUserMenu();
                 case "0" -> {
                     System.out.println("Работа завершена.");
                     return;
@@ -157,18 +55,18 @@ public class Main {
     // ---------- Общий цикл меню для любого класса ----------
 
     private static <T, V> void runEntityMenu(
-            DataFillers<T> randomFiller,
-            DataFillers<T> manualFiller,
-            DataFillers<T> fileFiller,
+            DataFiller<T> randomFiller,
+            DataFiller<T> manualFiller,
+            DataFiller<T> fileFiller,
             List<NamedComparator<T>> comparators,
-            Comparator<T> oddEvenOrdering,   
+            OddEvenComparator<T> oddEvenOrdering,
             String countPrompt,
             Function<T, V> getField,
             Function<String, V> valueParser) {
 
         CustomArrayList<T> items = new CustomArrayList<>();
         Sorter<T> sorter = new Sorter<>();
-        EntityFileWriter<T> writer = new EntityFileWriter<>(Path.of("output.txt"));
+        ModelFileWriter<T> writer = new ModelFileWriter<>(Path.of("output.txt"));
         ParallelCounter<T> counter = new ParallelCounter<>();
 
         while (true) {
@@ -194,7 +92,7 @@ public class Main {
                     } else {
                         System.out.println("Выберите алгоритм для сортировки чёт/нечёт:");
                         sorter.setStrategy(chooseStrategy());
-                        sorter.sort(items, oddEvenOrdering);
+                        OddEvenSorterHelper.sort(items, oddEvenOrdering, sorter::sort);
                         items.forEach(System.out::println);
                     }
                 }
@@ -223,30 +121,53 @@ public class Main {
         }
     }
 
-    private static <T> void printItems(CustomArrayList<T> items, int maxSize) {
-        if (items.isEmpty()) {
-            System.out.println("\n  [Массив пуст — заполните его через пункт 1]");
-        } else {
-            System.out.println("\n  --- Текущий массив (" + items.size() + " эл.): ---");
-            int shown = Math.min(items.size(), maxSize);
-            for (int i = 0; i < shown; i++) {
-                System.out.println("  " + (i + 1) + ". " + items.get(i));
-            }
-            if (items.size() > maxSize) {
-                System.out.println("  ... и ещё " + (items.size() - maxSize) + " эл. (показаны первые " + maxSize + ")");
-            }
-        }
-        System.out.println();
+    private static void runStudentMenu() {
+        runEntityMenu(
+                new RandomFiller<>(RandomFiller::randomStudent),
+                new ConsoleDataFiller<>(() -> ModelInput.readStudent(SCANNER)),
+                new FileFiller<>(Path.of("students.txt"), ModelParser::parseStudent),
+                StudentComparators.all(),
+                new OddEvenOrdering<>(Student::getGroupNumber, new StudentComparators.ByGroup()),
+                "Введите номер группы для подсчёта кол-ва студентов: ",
+                Student::getGroupNumber,
+                value -> DataValidator.parsePositiveInt(value, "Номер группы")
+        );
     }
 
-    private static <T> CustomArrayList<T> fillFromMenu(DataFillers<T> randomFiller,
-                                            DataFillers<T> manualFiller,
-                                            DataFillers<T> fileFiller) {
+    private static void runBusMenu() {
+        runEntityMenu(
+                new RandomFiller<>(RandomFiller::randomBus),
+                new ConsoleDataFiller<>(() -> ModelInput.readBus(SCANNER)),
+                new FileFiller<>(Path.of("buses.txt"), ModelParser::parseBus),
+                BusComparators.all(),
+                new OddEvenOrdering<>(b -> (long) b.getMileage(), new BusComparators.ByMileage()),
+                "Введите модель автобуса для подсчёта кол-ва: ",
+                Bus::getModel,
+                DataValidator::validateBusModel
+        );
+    }
+
+    private static void runUserMenu() {
+        runEntityMenu(
+                new RandomFiller<>(RandomFiller::randomUser),
+                new ConsoleDataFiller<>(() -> ModelInput.readUser(SCANNER)),
+                new FileFiller<>(Path.of("users.txt"), ModelParser::parseUser),
+                UserComparators.all(),
+                null,
+                "Введите почту для подсчёта кол-ва пользователей: ",
+                User::getEmail,
+                DataValidator::validateEmail
+        );
+    }
+
+    private static <T> CustomArrayList<T> fillFromMenu(DataFiller<T> randomFiller,
+                                                       DataFiller<T> manualFiller,
+                                                       DataFiller<T> fileFiller) {
         try {
             System.out.print("Длина массива: ");
             int size = DataValidator.validatePositiveInt(SCANNER.nextLine(), "Длина массива");
             System.out.println("1 - случайно, 2 - вручную, 3 - из файла");
-            DataFillers<T> filler = switch (SCANNER.nextLine().trim()) {
+            DataFiller<T> filler = switch (SCANNER.nextLine().trim()) {
                 case "1" -> randomFiller;
                 case "2" -> manualFiller;
                 default -> fileFiller;
@@ -264,6 +185,22 @@ public class Main {
             System.out.println("Ошибка: " + e.getMessage());
             return new CustomArrayList<>();
         }
+    }
+
+    private static <T> void printItems(CustomArrayList<T> items, int maxSize) {
+        if (items.isEmpty()) {
+            System.out.println("\n  [Массив пуст — заполните его через пункт 1]");
+        } else {
+            System.out.println("\n  --- Текущий массив (" + items.size() + " эл.): ---");
+            int shown = Math.min(items.size(), maxSize);
+            for (int i = 0; i < shown; i++) {
+                System.out.println("  " + (i + 1) + ". " + items.get(i));
+            }
+            if (items.size() > maxSize) {
+                System.out.println("  ... и ещё " + (items.size() - maxSize) + " эл. (показаны первые " + maxSize + ")");
+            }
+        }
+        System.out.println();
     }
 
     private static <T> SortStrategy<T> chooseStrategy() {
@@ -292,36 +229,4 @@ public class Main {
         return options.get(index).comparator();
     }
 
-    public record NamedComparator<T>(String name, Comparator<T> comparator) {
-    }
-
-    private static int readInt() {
-        while (!SCANNER.hasNextInt()) {
-            System.out.print("  Ошибка! Введите целое число: ");
-            SCANNER.next();
-        }
-        int val = SCANNER.nextInt();
-        SCANNER.nextLine();
-        return val;
-    }
-
-    private static double readDouble() {
-        while (!SCANNER.hasNextDouble()) {
-            System.out.print("  Ошибка! Введите дробное число (через запятую/точку): ");
-            SCANNER.next();
-        }
-        double val = SCANNER.nextDouble();
-        SCANNER.nextLine();
-        return val;
-    }
-
-    private static long readLong() {
-        while (!SCANNER.hasNextLong()) {
-            System.out.print("  Ошибка! Введите целое число: ");
-            SCANNER.next();
-        }
-        long val = SCANNER.nextLong();
-        SCANNER.nextLine();
-        return val;
-    }
 }
