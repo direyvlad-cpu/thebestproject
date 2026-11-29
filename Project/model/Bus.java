@@ -21,8 +21,18 @@ public class Bus implements Comparable<Bus> {
 
     @Override
     public int compareTo(Bus other) {
+        // Сначала сравниваем по номеру
+        int numberComparison = this.number.compareTo(other.number);
+        if (numberComparison != 0) {
+            return numberComparison;
+        }
+        // Если номера равны, сравниваем по модели
         int modelComparison = this.model.compareTo(other.model);
-        return modelComparison != 0 ? modelComparison : Double.compare(this.mileage, other.mileage);
+        if (modelComparison != 0) {
+            return modelComparison;
+        }
+        // Если модели тоже равны, сравниваем по пробегу
+        return Double.compare(this.mileage, other.mileage);
     }
 
     @Override

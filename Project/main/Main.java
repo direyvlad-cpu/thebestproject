@@ -65,12 +65,7 @@ public class Main {
                                 new NamedComparator<>("средний балл", (s1, s2) -> Double.compare(s1.getAverageGrade(), s2.getAverageGrade())),
                                 new NamedComparator<>("зачётка", (s1, s2) -> Long.compare(s1.getGradeBookNumber(), s2.getGradeBookNumber()))
                         ),
-                        (s1, s2) -> {
-                            long g1 = s1.getGroupNumber();
-                            long g2 = s2.getGroupNumber();
-                            if (g1 % 2 == 0 && g2 % 2 == 0) return Integer.compare(s1.getGroupNumber(), s2.getGroupNumber());
-                            return 0;
-                        },
+                        OddEvenOrdering.byGroupNumber(),
                         "Введите номер группы для подсчёта кол-ва студентов: ",
                         Student::getGroupNumber,
                         Integer::parseInt
@@ -99,16 +94,12 @@ public class Main {
                                     .build();
                         }),
                          List.of(
-                                // Сравниваем номера как строки через .compareTo()
                                 new NamedComparator<>("номер", (b1, b2) -> b1.getNumber().compareTo(b2.getNumber())),
-                                // Сравниваем модели как строки
                                 new NamedComparator<>("модель", (b1, b2) -> b1.getModel().compareTo(b2.getModel())),
-                                // Сравниваем пробег как строки через .compareTo()
                                 new NamedComparator<>("пробег", (b1, b2) -> Double.compare(b1.getMileage(), b2.getMileage()))
 
                             ),
-
-                        null,
+                        OddEvenOrdering.byMileage(),
                         "Введите модель автобуса для подсчёта кол-ва: ",
                         Bus::getModel,
                         String::trim
@@ -140,7 +131,7 @@ public class Main {
                                 new NamedComparator<>("имя", (u1, u2) -> u1.getName().compareTo(u2.getName())),
                                 new NamedComparator<>("почта", (u1, u2) -> u1.getEmail().compareTo(u2.getEmail()))
                         ),
-                        null,
+                        OddEvenOrdering.byNameLength(),
                         "Введите почту для подсчёта кол-ва пользователей: ",
                         User::getEmail,
                         String::trim
