@@ -1,28 +1,10 @@
 package Project.main.sorting;
 
-import Project.main.model.Student;
 import java.util.Comparator;
 import java.util.function.ToLongFunction;
 
-public class OddEvenOrdering<T> implements OddEvenComparator<T> {
-
-    private final ToLongFunction<T> fieldExtractor;
-    private final Comparator<T> baseComparator;
-
-    public OddEvenOrdering(ToLongFunction<T> fieldExtractor, Comparator<T> baseComparator) {
-        this.fieldExtractor = fieldExtractor;
-        this.baseComparator = baseComparator;
-    }
-
-    @Override
-    public ToLongFunction<T> getFieldExtractor() {
-        return fieldExtractor;
-    }
-
-    @Override
-    public Comparator<T> getBaseComparator() {
-        return baseComparator;
-    }
+public record OddEvenOrdering<T>(ToLongFunction<T> fieldExtractor,
+                                 Comparator<T> baseComparator) implements OddEvenComparator<T> {
 
     @Override
     public int compare(T o1, T o2) {

@@ -17,7 +17,7 @@ public class OddEvenSorterHelper {
             // 1. Проходим по списку и находим чётные элементы
             for (int i = 0; i < list.size(); i++) {
                 T element = list.get(i);
-                long value = comparator.getFieldExtractor().applyAsLong(element);
+                long value = comparator.fieldExtractor().applyAsLong(element);
 
                 // Задание 6: если значение чётное - запоминаем индекс и сам элемент
                 if (value % 2 == 0) {
@@ -29,7 +29,7 @@ public class OddEvenSorterHelper {
             if (evenElements.size() <= 1) return; // Сортировать нечего
 
             // 2. Сортируем только вытащенные чётные элементы твоим алгоритмом
-            standardSortAlgorithm.accept(evenElements, comparator.getBaseComparator());
+            standardSortAlgorithm.accept(evenElements, comparator.baseComparator());
 
             // 3. Вставляем отсортированные чётные элементы обратно по их индексам
             for (int i = 0; i < evenIndices.size(); i++) {
