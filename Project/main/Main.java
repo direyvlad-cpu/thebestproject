@@ -5,7 +5,7 @@ import sorting.*;
 import validation.*;
 import parallel.*;
 import test.*;
-import model.FileCreate;
+//import model.FileCreate;
 
 
 import java.nio.file.Path;
@@ -52,12 +52,27 @@ public class Main {
                             return Student.builder().groupNumber(group).averageGrade(grade).gradeBookNumber(id).build();
                         }),
                         new FileCreates<>(Path.of("input.txt"), (line) -> {
+                            try {
                             String[] parts = line.split(",");
+                            if(parts.length <3) 
+                            {
+                                System.out.println("[Ошибка Файла] Недостаточно данных в строке: \"" + line + "\". Нужно 3 значения через запятую (Группа,Балл,Зачетка).");
+                                    return null;
+                            }
                             return Student.builder()
                                     .groupNumber(Integer.parseInt(parts[0].trim()))
                                     .averageGrade(Double.parseDouble(parts[1].trim()))
                                     .gradeBookNumber(Long.parseLong(parts[2].trim()))
                                     .build();
+                            } catch (NumberFormatException e)
+                             {
+                                System.out.println("[Ошибка Несоответствия Типов] Не удалось прочитать строку: \"" + line + "\". Группа и зачетка должны быть целыми числами, балл — дробным.");
+                                return null;
+                            } catch (Exception e) 
+                            {
+                                System.out.println("[Неизвестная Ошибка файла студента]: " + e.getMessage());
+                                return null;
+                            }
                         }),
                         List.of(
                                 new NamedComparator<>("группа", (s1, s2) -> Integer.compare(s1.getGroupNumber(), s2.getGroupNumber())),
@@ -90,12 +105,27 @@ public class Main {
                             return Bus.builder().number(String.valueOf(num)).model(model).mileage(mileage).build();
                         }),
                         new FileCreates<>(Path.of("buses.txt"), (line) -> {
+                            try{
                             String[] parts = line.split(",");
+                            if(parts.length <3) 
+                            {
+                                System.out.println("[Ошибка Файла] Недостаточно данных в строке: \"" + line + "\". Нужно 3 значения через запятую (Группа,Балл,Зачетка).");
+                                    return null;
+                            }
                             return Bus.builder()
                                     .number(String.valueOf((parts[0].trim())))
                                     .model(parts[1].trim())
                                     .mileage(Integer.parseInt(parts[2].trim()))
                                     .build();
+                            } catch (NumberFormatException e)
+                             {
+                                System.out.println("[Ошибка Несоответствия Типов] Не удалось прочитать строку: \"" + line + "\". Группа и зачетка должны быть целыми числами, балл — дробным.");
+                                return null;
+                            } catch (Exception e) 
+                            {
+                                System.out.println("[Неизвестная Ошибка файла студента]: " + e.getMessage());
+                                return null;
+                            }
                         }),
                          List.of(
                                 // Сравниваем номера как строки через .compareTo()
@@ -128,12 +158,27 @@ public class Main {
                             return User.builder().name(name).password(pass).email(email).build();
                         }),
                         new FileCreates<>(Path.of("users.txt"), (line) -> {
+                            try{
                             String[] parts = line.split(",");
+                            if(parts.length < 3) 
+                            {
+                                System.out.println("[Ошибка Файла] Недостаточно данных в строке: \"" + line + "\". Нужно 3 значения через запятую (Группа,Балл,Зачетка).");
+                                return null;
+                            }
                             return User.builder()
                                     .name(parts[0].trim())
                                     .password(parts[1].trim())
                                     .email(parts[2].trim())
                                     .build();
+                            } catch (NumberFormatException e)
+                             {
+                                System.out.println("[Ошибка Несоответствия Типов] Не удалось прочитать строку: \"" + line + "\". Группа и зачетка должны быть целыми числами, балл — дробным.");
+                                return null;
+                            } catch (Exception e) 
+                            {
+                                System.out.println("[Неизвестная Ошибка файла студента]: " + e.getMessage());
+                                return null;
+                            }
                         }),
                         List.of(
                                 new NamedComparator<>("имя", (u1, u2) -> u1.getName().compareTo(u2.getName())),
