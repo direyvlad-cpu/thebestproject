@@ -1,5 +1,6 @@
 package sorting;
 
+<<<<<<< HEAD
 import model.Student;
 import model.Bus;
 import model.User;
@@ -25,11 +26,19 @@ public class OddEvenOrdering<T> implements OddEvenComparator<T> {
     public Comparator<T> baseComparator() {
         return baseComparator;
     }
+=======
+import java.util.Comparator;
+import java.util.function.ToLongFunction;
+
+public record OddEvenOrdering<T>(ToLongFunction<T> fieldExtractor,
+                                 Comparator<T> baseComparator) implements OddEvenComparator<T> {
+>>>>>>> 0f1a5ad1252d6b4f19eaebf552c29a4aff6a6216
 
     @Override
     public int compare(T o1, T o2) {
         return baseComparator.compare(o1, o2);
     }
+<<<<<<< HEAD
 
     public static OddEvenComparator<Student> byGroupNumber() {
         return new OddEvenOrdering<>(
@@ -58,4 +67,6 @@ public class OddEvenOrdering<T> implements OddEvenComparator<T> {
                 Comparator.comparingInt(user -> user.getName().length())
         );
     }
+=======
+>>>>>>> 0f1a5ad1252d6b4f19eaebf552c29a4aff6a6216
 }
