@@ -55,7 +55,7 @@ public class User implements Comparable<User> {
 
     @Override
     public String toString() {
-        return "User{имя=" + name + ", почта=" + email + "}";
+        return "User{имя=" + name + ", почта=" + email +  "   Pass= " + password + "}";
     }
 
     /**

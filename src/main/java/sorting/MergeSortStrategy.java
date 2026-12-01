@@ -1,8 +1,8 @@
 package sorting;
 
-import collection.CustomArrayList;
-
 import java.util.Comparator;
+
+import collection.CustomArrayList;
 
 public class MergeSortStrategy<T> implements SortStrategy<T> {
 
@@ -13,7 +13,7 @@ public class MergeSortStrategy<T> implements SortStrategy<T> {
         if (comparator instanceof OddEvenComparator<?> oddEven) {
             @SuppressWarnings("unchecked")
             OddEvenComparator<T> typed = (OddEvenComparator<T>) oddEven;
-            OddEvenSorterHelper.sort(list, typed, this::performStandardSort);
+            OddEvenSorterHelper.sort(list, typed, (l, c) -> this.performStandardSort(l, c));
             return;
         }
 

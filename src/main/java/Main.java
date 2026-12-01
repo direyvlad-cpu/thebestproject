@@ -1,3 +1,9 @@
+import java.nio.file.Path;
+import java.util.Comparator;
+import java.util.Optional;
+import java.util.Scanner;
+import java.util.function.Function;
+
 import collection.CustomArrayList;
 import comparator.BusComparators;
 import comparator.NamedComparator;
@@ -8,27 +14,36 @@ import exeption.ValidationException;
 import model.Bus;
 import model.Student;
 import model.User;
-import sorting.*;
-import strategy.*;
+import sorting.MergeSortStrategy;
+import sorting.OddEvenComparator;
+import sorting.OddEvenOrdering;
+import sorting.OddEvenSorterHelper;
+import sorting.Sorter;
+import strategy.ConsoleDataFiller;
+import strategy.DataFiller;
+import strategy.FileFiller;
+import strategy.ModelFileWriter;
+import strategy.ModelInput;
+import strategy.ModelParser;
+import strategy.RandomFiller;
 import validation.DataValidator;
-
-import java.nio.file.Path;
-import java.util.Comparator;
-import java.util.Optional;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
-import java.util.function.Function;
 
 /**
  * Главный класс приложения управления сущностями (Студенты, Автобусы, Пользователи).
  * Обеспечивает циклическое меню, выбор стратегий заполнения и выполнение кастомных сортировок.
  */
 public class Main {
-
+    
     private static final Scanner SCANNER = new Scanner(System.in);
     private static final int PREVIEW_LIMIT = 10;
 
 
     public static void main(String[] args) {
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
+        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
 
         while (true) {
             System.out.println("""
@@ -100,7 +115,7 @@ public class Main {
                         if (oddEvenOrdering == null) {
                             System.out.println("Сортировка чёт/нечёт для этого типа не поддерживается.");
                         } else {
-                            OddEvenSorterHelper.sort(items, oddEvenOrdering, sorter::sort);
+                            OddEvenSorterHelper.sort(items, oddEvenOrdering, (l, c) -> sorter.sort(l, c));
                             printSorted(items);
                         }
                     }
