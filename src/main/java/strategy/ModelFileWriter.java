@@ -29,7 +29,8 @@ public class ModelFileWriter<T>
      * Ничего не выбрасывает наружу: ошибки записи выводятся в консоль,
      * чтобы не падать в основном цикле меню.
      */
-    public void append(CustomArrayList<T> items) {
+    public void append(CustomArrayList<T> items) 
+    {
         if (items == null || items.isEmpty()) {
             System.out.println("Нечего записывать: список пуст.");
             return;
@@ -51,6 +52,28 @@ public class ModelFileWriter<T>
             System.out.println("Ошибка записи в файл " + path + ": " + e.getMessage());
         }
     }
+
+    /**
+     * Дописывает результат подсчёта вхождений элементов (Доп-2 для найденных значений).
+     */
+    public void appendCountResult(String searchCriteria, long count) {
+        try (var writer = Files.newBufferedWriter(
+                path, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
+
+            writer.write("=== Результат поиска от " + LocalDateTime.now().format(TIMESTAMP) + " ===");
+            writer.newLine();
+            writer.write("Критерий поиска: " + searchCriteria);
+            writer.newLine();
+            writer.write("Найдено вхождений: " + count);
+            writer.newLine();
+            writer.newLine(); // Пустая строка для разделения записей
+
+            System.out.println("Результат поиска успешно записан в файл: " + path);
+        } catch (IOException e) {
+            System.out.println("Ошибка записи результата поиска в файл " + path + ": " + e.getMessage());
+        }
+    }
+
 
         private String toFileString(T item) {
         if (item == null) {
