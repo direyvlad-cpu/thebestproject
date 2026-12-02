@@ -1,0 +1,9 @@
+
+=== Запись от 2026-12-02 15:44:48 ===
+User{имя=Dmitry94, почта=dmitry94@mail.ru, пароль= Pass2291}
+User{имя=Elena94, почта=elena94@mail.ru, пароль= Pass8730}
+User{имя=Sergey64, почта=sergey64@mail.ru, пароль= Pass3760}
+=== Запись от 2026-12-02 16:10:04 ===
+Sergey93;sergey93@mail.ru;***
+Maria67;maria67@mail.ru;***
+Ivan46;ivan46@mail.ru;***

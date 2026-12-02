@@ -1,0 +1,11 @@
+Пользователь: Ivan;pass12341313;ivan@mail.ru
+Пользователь: Maria;secret423131;maria@mail.ru
+Пользователь: Alex;qwerty9113;alex@mail.ru
+Пользователь: Olga;promo77731;olga@mail.ru
+Пользователь: Dmitry;p@ssw0rd31;dmitry@mail.ru
+Пользователь: Nina;hello55531;nina@mail.ru
+Пользователь: Sergey;abc1234531;sergey@mail.ru
+Пользователь: Katya;mypass9941;katya@mail.ru
+Пользователь: Pavel;pass202451;pavel@mail.ru
+Пользователь: Lena;passtest14;lena@mail.ru
+
