@@ -38,6 +38,7 @@ import java.util.Scanner;
 public class Main {
     
     private static final Scanner SCANNER = new Scanner(System.in);
+    private static final Path OUTPUT_FILE = Path.of("output.txt");
     private static final int PREVIEW_LIMIT = 10;
 
 
@@ -74,7 +75,6 @@ public class Main {
             DataFiller<T> fileFiller,
             CustomArrayList<NamedComparator<T>> comparators,
             OddEvenComparator<T> oddEvenOrdering,
-            Path outputPath,
             String countPrompt,
             Function<T, V> getField,
             Function<String, V> valueParser) {
@@ -82,7 +82,7 @@ public class Main {
         CustomArrayList<T> items = new CustomArrayList<>();
         Sorter<T> sorter = new Sorter<>();
         sorter.setStrategy(new MergeSortStrategy<>());
-        ModelFileWriter<T> writer = new ModelFileWriter<>(Path.of("output.txt"));
+        ModelFileWriter<T> writer = new ModelFileWriter<>(OUTPUT_FILE);
         ParallelCounter<T> counter = new ParallelCounter<>();
 
         while (true) {
@@ -126,7 +126,7 @@ public class Main {
                             long count = counter.countByField(items, getField, value);
 
                             if (count == 0) {
-                                System.out.println("Значение " + value + " не найдено (проверьте корректность ввода)");
+                                System.out.println("Значение " + value + " не найдено");
                             } else {
                                 System.out.println("Найдено вхождений: " + count);
                             }
@@ -152,7 +152,6 @@ public class Main {
                 new FileFiller<>(Path.of("students.txt"), ModelParser::parseStudent),
                 StudentComparators.all(),
                 OddEvenOrdering.byGroupNumber(),
-                Path.of("students-output.txt"),
                 "Введите номер группы для подсчёта кол-ва студентов: ",
                 Student::getGroupNumber,
                 value -> DataValidator.parsePositiveInt(value, "Номер группы")
@@ -166,7 +165,6 @@ public class Main {
                 new FileFiller<>(Path.of("buses.txt"), ModelParser::parseBus),
                 BusComparators.all(),
                 OddEvenOrdering.byMileage(),
-                Path.of("buses-output.txt"),
                 "Введите модель автобуса для подсчёта кол-ва: ",
                 Bus::getModel,
                 DataValidator::validateBusModel
@@ -180,7 +178,6 @@ public class Main {
                 new FileFiller<>(Path.of("users.txt"), ModelParser::parseUser),
                 UserComparators.all(),
                 OddEvenOrdering.byNameLength(),
-                Path.of("users-output.txt"),
                 "Введите почту для подсчёта кол-ва пользователей: ",
                 User::getEmail,
                 DataValidator::validateEmail
