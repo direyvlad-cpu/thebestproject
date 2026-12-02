@@ -121,7 +121,6 @@ public class Main {
                     case "4" -> writer.append(items);
                     case "5" -> {
                         System.out.print(countPrompt);
-                        try {
                             String rawInput = SCANNER.nextLine().trim();
                             V value = valueParser.apply(rawInput);
                             long count = counter.countByField(items, getField, value);
@@ -131,9 +130,6 @@ public class Main {
                             } else {
                                 System.out.println("Найдено вхождений: " + count);
                             }
-                        } catch (ValidationException | IllegalStateException e) {
-                            System.out.println("Ошибка: " + e.getMessage());
-                        }
                     }
                     case "0" -> {
                         return;
