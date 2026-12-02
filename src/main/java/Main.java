@@ -43,7 +43,6 @@ public class Main {
 
     public static void main(String[] args) {
         System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
-        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
 
         while (true) {
             System.out.println("""
