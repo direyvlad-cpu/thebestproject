@@ -15,7 +15,6 @@ public class CustomArrayList<T> extends AbstractList <T> {
     public CustomArrayList() {
         this.elements = new Object[DEFAULT_CAPACITY];
         this.size = 0;
-        //точно левел FINE нужен?
         LOGGER.log(Level.FINE, "Создана коллекция с ёмкостью {0}", DEFAULT_CAPACITY);
     }
 
