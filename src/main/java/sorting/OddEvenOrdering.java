@@ -16,18 +16,10 @@ public record OddEvenOrdering<T>(ToLongFunction<T> fieldExtractor,
         return baseComparator.compare(o1, o2);
     }
 
-
     public static OddEvenComparator<Student> byGroupNumber() {
         return new OddEvenOrdering<>(
                 student -> (long) student.getGroupNumber(),
                 Comparator.comparingInt(Student::getGroupNumber)
-        );
-    }
-
-    public static OddEvenComparator<Student> byAverageGrade() {
-        return new OddEvenOrdering<>(
-                student -> (long) student.getAverageGrade(),
-                Comparator.comparingDouble(Student::getAverageGrade)
         );
     }
 
