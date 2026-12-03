@@ -15,7 +15,7 @@ public class Sorter<T> {
         if (strategy == null) {
             throw new IllegalStateException("Стратегия сортировки не выбрана!");
         }
-        // Вызов полиморфного метода (Core 1-5)
+        
         strategy.sort(list, comparator);
     }
 }
