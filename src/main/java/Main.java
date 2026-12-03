@@ -121,21 +121,11 @@ public class Main {
                     case "4" -> writer.append(items);
                     case "5" -> {
                     System.out.print(countPrompt); // Выводим подсказку (например, "Введите номер группы: ")
-                    try {
                         String rawInput = SCANNER.nextLine().trim();
                         V value = valueParser.apply(rawInput);
                         long count = counter.countByField(items, getField, value);
                         System.out.println("Найдено вхождений: " + count);
-                        
-                        // === ВОТ ЭТУ СТРОЧКУ НАДО ДОБАВИТЬ ===
-                        // Записываем критерий поиска и сколько раз он встретился в файл output.txt
                         writer.appendCountResult(rawInput, count);
-                        
-                        } catch (Exception e) 
-                        {
-                        System.out.println("Ошибка: " + e.getMessage());
-                    }
-
                 }
 
                     case "0" -> {
