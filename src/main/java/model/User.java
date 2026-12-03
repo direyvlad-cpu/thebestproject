@@ -63,7 +63,7 @@ public class User implements Comparable<User> {
      */
     
     public String toFileString() {
-        return name + ";" + email + ";***";
+        return name + ";" + email + ";" + password;
     }
 
     public boolean checkPassword(String input) {
