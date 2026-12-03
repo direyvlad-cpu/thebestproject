@@ -86,7 +86,7 @@ public class Main {
         ParallelCounter<T> counter = new ParallelCounter<>();
 
         while (true) {
-            printItems(items, PREVIEW_LIMIT); // выводим рабочий массив перед меню, максимум 10 элементов
+            printItems(items); // выводим рабочий массив перед меню, максимум 10 элементов
             System.out.println("""
                     1 - заполнить массив
                     2 - отсортировать
@@ -207,20 +207,21 @@ public class Main {
         }
     }
 
-    private static <T> void printItems(CustomArrayList<T> items, int maxSize) {
-        if (items.isEmpty()) {
-            System.out.println("\n  [Массив пуст — заполните его через пункт 1]");
-        } else {
-            System.out.println("\n  --- Текущий массив (" + items.size() + " эл.): ---");
-            int shown = Math.min(items.size(), maxSize);
-            for (int i = 0; i < shown; i++) {
-                System.out.println("  " + (i + 1) + ". " + items.get(i));
-            }
-            if (items.size() > maxSize) {
-                System.out.println("  ... и ещё " + (items.size() - maxSize) + " эл. (показаны первые " + maxSize + ")");
-            }
+    private static <T> void printItems(CustomArrayList<T> items) {
+    if (items.isEmpty()) {
+        System.out.println("\n  [Массив пуст — заполните его через пункт 1]");
+    } else {
+        System.out.println("\n  --- Текущий массив (" + items.size() + " эл.): ---");
+        int shown = Math.min(items.size(), PREVIEW_LIMIT);
+        for (int i = 0; i < shown; i++) {
+            System.out.println("  " + (i + 1) + ". " + items.get(i));
         }
-        System.out.println();
+        if (items.size() > PREVIEW_LIMIT) {
+            System.out.println(
+                "  ... и ещё " + (items.size() - PREVIEW_LIMIT) + " эл. (показаны первые " + PREVIEW_LIMIT + ")");
+        }
+    }
+    System.out.println();
     }
 
     private static <T> Comparator<T> chooseComparator(CustomArrayList<NamedComparator<T>> options) {
